@@ -1,0 +1,11 @@
+node_modules/
+.web-ai-broker/
+*.log
+*.tgz
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+web-ai-broker.config.json
+batch-results/
+dist/
+tmp/

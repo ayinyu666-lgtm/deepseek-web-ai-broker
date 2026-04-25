@@ -1,0 +1,48 @@
+{
+  "browser": {
+    "mode": "persistent",
+    "channel": "msedge",
+    "executablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "userDataDir": ".\\.web-ai-broker\\mock-edge-profile",
+    "cdpUrl": "",
+    "headless": true,
+    "slowMoMs": 0,
+    "defaultTimeoutMs": 30000
+  },
+  "providers": {
+    "mock": {
+      "url": "http://127.0.0.1:4010/mock-web-ai.html",
+      "inputSelectors": [
+        "textarea"
+      ],
+      "sendSelectors": [
+        "button.send-btn"
+      ],
+      "responseSelectors": [
+        "[data-message-author-role='assistant']"
+      ],
+      "statusSelectors": {
+        "running": [
+          "button[aria-label='Stop']"
+        ],
+        "idle": [
+          "button[aria-label='Send']"
+        ],
+        "done": [
+          ".status:text-is('done')"
+        ]
+      },
+      "modeSelectors": {
+        "default": [
+          "button[data-mode='default']"
+        ],
+        "expert": [
+          "button[data-mode='expert']"
+        ],
+        "fast": [
+          "button[data-mode='fast']"
+        ]
+      }
+    }
+  }
+}
