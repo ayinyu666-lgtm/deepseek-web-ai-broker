@@ -1,8 +1,8 @@
 # DeepSeek Web AI Broker
 
-这是一个给 DeepSeek 网页版用的可见浏览器自动化脚本。它会打开真实的 Edge 浏览器，保留登录态，帮你切会话、切模式、提交 prompt、等待回复，再把最后的文字结果取出来。
+这是一个把 DeepSeek 网页版包装成可被 agent 调用的可见浏览器外包工具。它会打开真实的 Edge 浏览器，保留登录态，帮 Codex、OpenClaw 或其他脚本化工作流切会话、切模式、提交 prompt、等待回复，再把最后的文字结果回传出来。
 
-This is a visible-browser automation tool for the DeepSeek web app. It opens a real Edge window, keeps a normal logged-in session, switches chats or modes, submits prompts, waits for the reply, and saves the final text.
+This is a visible-browser offload broker that turns the DeepSeek web app into something an agent can call. It opens a real Edge window, keeps a normal logged-in session, lets Codex, OpenClaw, or similar workflows switch chats or modes, submit prompts, wait for the reply, and return the final text.
 
 [中文文档](./README.zh-CN.md) | [English Documentation](./README.en.md)
 

@@ -1,7 +1,7 @@
 {
   "name": "deepseek-web-ai-broker",
   "version": "0.1.0",
-  "description": "Visible-browser DeepSeek automation broker for high-context offload workflows.",
+  "description": "Visible-browser DeepSeek web offload broker for agent workflows.",
   "main": "web-ai-broker.js",
   "license": "MIT",
   "private": false,

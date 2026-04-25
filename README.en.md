@@ -1,6 +1,6 @@
 # DeepSeek Web AI Broker
 
-This project automates the DeepSeek web app through a visible browser. It opens a real Edge window, keeps a normal logged-in session, switches chats or modes, submits prompts, waits for the answer, and saves the final text output.
+This project turns the DeepSeek web app into a visible-browser offload tool that an agent can call. It opens a real Edge window, keeps a normal logged-in session, lets Codex, OpenClaw, or similar workflows switch chats or modes, submit prompts, wait for the answer, and return the final text output.
 
 If you already use DeepSeek in the browser and mainly want to remove repetitive clicks, this is the problem it is trying to solve.
 

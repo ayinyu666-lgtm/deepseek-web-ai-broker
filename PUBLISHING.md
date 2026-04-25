@@ -10,7 +10,7 @@
 
 仓库简介 description 可直接用：
 
-`Visible-browser DeepSeek automation broker built on Playwright + CDP for session-based high-context offload workflows.`
+`Visible-browser DeepSeek web offload broker for agent workflows, built on Playwright + CDP.`
 
 建议 topics：
 
