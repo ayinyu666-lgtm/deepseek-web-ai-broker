@@ -1,0 +1,152 @@
+{
+  "browser": {
+    "mode": "cdp",
+    "channel": "msedge",
+    "executablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "userDataDir": ".\\.web-ai-broker\\edge-profile",
+    "cdpUrl": "http://127.0.0.1:9222",
+    "remoteDebuggingPort": 9222,
+    "autoLaunch": true,
+    "launchTimeoutMs": 15000,
+    "headless": false,
+    "slowMoMs": 0,
+    "defaultTimeoutMs": 30000
+  },
+  "providers": {
+    "deepseek": {
+      "defaultMode": "fast",
+      "modeRequiresNewSession": true,
+      "url": "https://chat.deepseek.com/",
+      "pageMatch": {
+        "urlIncludes": [
+          "chat.deepseek.com"
+        ],
+        "titleIncludes": [
+          "DeepSeek"
+        ]
+      },
+      "inputSelectors": [
+        "textarea",
+        "[contenteditable='true'][role='textbox']",
+        "[contenteditable='true']"
+      ],
+      "newSessionSelectors": [
+        "text=开启新对话",
+        "text=新对话",
+        "text=New chat",
+        "button:has-text('新对话')",
+        "button:has-text('开启新对话')",
+        "button:has-text('New chat')",
+        "button:has-text('新建')",
+        "[role='button']:has-text('开启新对话')",
+        "[role='button']:has-text('新对话')",
+        "[role='button']:has-text('New chat')",
+        "a[href='/']"
+      ],
+      "sendSelectors": [
+        "button[aria-label*='Send' i]",
+        "button[aria-label*='发送' i]",
+        "button:has(svg)",
+        "button[type='submit']"
+      ],
+      "responseSelectors": [
+        "[data-message-author-role='assistant']",
+        "[data-role='assistant']",
+        ".assistant",
+        "[class*='assistant']"
+      ],
+      "noisePatterns": [
+        "^已思考",
+        "^快速模式$",
+        "^专家模式$",
+        "^深度思考$",
+        "^智能搜索$",
+        "^本回答由 AI 生成",
+        "^内容由 AI 生成，请仔细甄别$"
+      ],
+      "finalAnswerStartPatterns": [
+        "^结论[:：]?$",
+        "^结论[:：]"
+      ],
+      "answerStopPatterns": [
+        "^深度思考$",
+        "^智能搜索$",
+        "^本回答由 AI 生成",
+        "^内容由 AI 生成"
+      ],
+      "statusSelectors": {
+        "running": [
+          "button:has-text('Stop')",
+          "button:has-text('停止')",
+          "button:has-text('中断')",
+          "button[aria-label*='Stop' i]",
+          "button[aria-label*='停止' i]",
+          "button[aria-label*='中断' i]"
+        ],
+        "idle": [
+          "button:has-text('Send')",
+          "button:has-text('发送')",
+          "button[aria-label*='Send' i]",
+          "button[aria-label*='发送' i]"
+        ],
+        "done": [
+          "button:has-text('Retry')",
+          "button:has-text('Regenerate')",
+          "button:has-text('重试')",
+          "button:has-text('重新生成')",
+          "button[aria-label*='Retry' i]",
+          "button[aria-label*='Regenerate' i]"
+        ]
+      },
+      "modeSelectors": {
+        "default": [],
+        "expert": [
+          "button:has-text('Expert')",
+          "button:has-text('Expert Mode')",
+          "button:has-text('专家')",
+          "button:has-text('专家模式')",
+          "[role='button']:has-text('专家模式')",
+          "[role='button']:has-text('Expert')"
+        ],
+        "fast": [
+          "button:has-text('Instant')",
+          "button:has-text('Instant Mode')",
+          "button:has-text('Fast')",
+          "button:has-text('快速')",
+          "button:has-text('快速模式')",
+          "[role='button']:has-text('快速模式')",
+          "[role='button']:has-text('Instant')"
+        ]
+      },
+      "modeTextLabels": {
+        "expert": [
+          "专家模式"
+        ],
+        "fast": [
+          "快速模式"
+        ]
+      },
+      "featureSelectors": {
+        "thinking": {
+          "toggle": [
+            "button:has-text('DeepThink')",
+            "button:has-text('深度思考')",
+            "button:has-text('思考')",
+            "[role='button']:has-text('深度思考')",
+            "[role='button']:has-text('DeepThink')"
+          ]
+        },
+        "search": {
+          "toggle": [
+            "button:has-text('Search')",
+            "button:has-text('联网搜索')",
+            "button:has-text('智能搜索')",
+            "button:has-text('搜索')",
+            "[role='button']:has-text('智能搜索')",
+            "[role='button']:has-text('Search')"
+          ]
+        }
+      }
+    }
+  }
+}

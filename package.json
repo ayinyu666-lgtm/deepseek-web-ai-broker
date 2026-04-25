@@ -1,0 +1,19 @@
+{
+  "name": "deepseek-web-ai-broker",
+  "version": "0.1.0",
+  "description": "Visible-browser DeepSeek automation broker for high-context offload workflows.",
+  "main": "web-ai-broker.js",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "doctor": "node web-ai-broker.js doctor --config web-ai-broker.config.json",
+    "open:deepseek": "node web-ai-broker.js open --config web-ai-broker.config.json --provider deepseek",
+    "inspect:deepseek": "node web-ai-broker.js inspect --config web-ai-broker.config.json --provider deepseek"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "^1.59.1"
+  }
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mock Web AI</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        background: #f6f7fb;
+        color: #1f2937;
+      }
+      main {
+        max-width: 900px;
+        margin: 24px auto;
+        padding: 24px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      }
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .mode-btn {
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        background: #fff;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      .mode-btn.active {
+        background: #111827;
+        color: white;
+        border-color: #111827;
+      }
+      textarea {
+        width: 100%;
+        min-height: 160px;
+        padding: 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        resize: vertical;
+        box-sizing: border-box;
+      }
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .status {
+        margin-top: 10px;
+        color: #475569;
+        font-size: 13px;
+      }
+      button.send-btn {
+        background: #2563eb;
+        border: 0;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .conversation {
+        margin-top: 24px;
+        display: grid;
+        gap: 12px;
+      }
+      .message {
+        padding: 14px;
+        border-radius: 12px;
+        white-space: pre-wrap;
+      }
+      .user {
+        background: #eff6ff;
+      }
+      .assistant {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+      }
+      .meta {
+        font-size: 12px;
+        color: #64748b;
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Mock Web AI</h1>
+      <div class="toolbar">
+        <button class="mode-btn active" data-mode="default">Default</button>
+        <button class="mode-btn" data-mode="expert">Expert</button>
+        <button class="mode-btn" data-mode="fast">Fast</button>
+      </div>
+      <textarea placeholder="输入提示词"></textarea>
+      <div class="actions">
+        <button class="send-btn" aria-label="Send">Send</button>
+      </div>
+      <div class="status">idle</div>
+      <section class="conversation"></section>
+    </main>
+
+    <script>
+      const state = { mode: "default" };
+      const conversation = document.querySelector(".conversation");
+      const textarea = document.querySelector("textarea");
+      const sendButton = document.querySelector(".send-btn");
+      const statusNode = document.querySelector(".status");
+
+      function setMode(mode) {
+        state.mode = mode;
+        document.querySelectorAll(".mode-btn").forEach((node) => {
+          node.classList.toggle("active", node.dataset.mode === mode);
+        });
+      }
+
+      function addMessage(role, text) {
+        const wrapper = document.createElement("article");
+        wrapper.className = `message ${role}`;
+        wrapper.setAttribute("data-message-author-role", role);
+        wrapper.innerHTML = `<div class="meta">${role} message</div><div>${text}</div>`;
+        conversation.appendChild(wrapper);
+      }
+
+      async function handleSend() {
+        const prompt = textarea.value.trim();
+        if (!prompt) return;
+        addMessage("user", prompt);
+        textarea.value = "";
+        sendButton.textContent = "Stop";
+        sendButton.setAttribute("aria-label", "Stop");
+        statusNode.textContent = "running";
+
+        const reply = [
+          `mode=${state.mode}`,
+          "任务结论：这是 mock 网页 AI 的自动回复。",
+          `收到的提示词：${prompt}`,
+          "给 Codex 的最小回传：",
+          "- 输出链路已跑通",
+          "- 自动等待已生效",
+          "- 文字抓取已生效"
+        ].join("\n");
+
+        const wrapper = document.createElement("article");
+        wrapper.className = "message assistant";
+        wrapper.setAttribute("data-message-author-role", "assistant");
+        wrapper.innerHTML = `<div class="meta">assistant message</div><div></div>`;
+        conversation.appendChild(wrapper);
+
+        const target = wrapper.querySelector("div:last-child");
+        const parts = reply.split("\n");
+        for (const part of parts) {
+          await new Promise((resolve) => setTimeout(resolve, 200));
+          target.textContent += `${part}\n`;
+        }
+        sendButton.textContent = "Send";
+        sendButton.setAttribute("aria-label", "Send");
+        statusNode.textContent = "done";
+      }
+
+      document.querySelectorAll(".mode-btn").forEach((button) => {
+        button.addEventListener("click", () => setMode(button.dataset.mode));
+      });
+
+      document.querySelector(".send-btn").addEventListener("click", handleSend);
+    </script>
+  </body>
+</html>
